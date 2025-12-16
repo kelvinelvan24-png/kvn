@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>E-Learning PPLG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- NAVBAR -->
+  <nav class="w-full bg-white shadow-md px-8 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-indigo-600">E-Learning PPLG</h1>
+    <ul class="flex gap-6 font-medium">
+      <li><a href="index.html" class="hover:text-indigo-600">Beranda</a></li>
+      <li><a href="materi.html" class="hover:text-indigo-600">Materi</a></li>
+      <li><a href="kuis.html" class="hover:text-indigo-600">Kuis</a></li>
+      <li><a href="leaderboard.html" class="hover:text-indigo-600">Leaderboard</a></li>
+    </ul>
+
+
+    <div id="authArea"></div>
+
+<script>
+  const user = JSON.parse(localStorage.getItem("loggedUser"));
+  const authArea = document.getElementById("authArea");
+
+  if (user) {
+    authArea.innerHTML = `
+      <div class="flex items-center gap-3">
+        <span class="font-medium">Halo, ${user.name}</span>
+        <button onclick="logout()" class="bg-red-500 text-white px-3 py-1 rounded-lg">
+          Logout
+        </button>
+      </div>
+    `;
+  } else {
+    authArea.innerHTML = `
+      <a href="login.html" class="bg-indigo-600 text-white px-4 py-2 rounded-lg">
+        Login
+      </a>
+    `;
+  }
+</script>
+
+
+
+  </nav>
+
+  <!-- HERO -->
+  <section class="h-[65vh] flex flex-col items-center justify-center text-center bg-gradient-to-br from-indigo-500 to-purple-500 text-white px-6">
+    <h1 class="text-5xl font-bold mb-3">Belajar Jadi Lebih Mudah</h1>
+    <p class="text-lg opacity-90">Platform E-Learning interaktif untuk siswa.</p>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <section class="flex flex-wrap justify-center gap-6 px-6 -mt-16">
+    
+    <div class="bg-white w-72 p-6 rounded-xl shadow-xl text-center hover:-translate-y-2 transition">
+      <h3 class="text-xl font-semibold mb-2">Materi Lengkap</h3>
+      <p class="text-gray-600">Akses materi pelajaran PPLG secara mudah.</p>
+    </div>
+
+    <div class="bg-white w-72 p-6 rounded-xl shadow-xl text-center hover:-translate-y-2 transition">
+      <h3 class="text-xl font-semibold mb-2">Kuis Cepat</h3>
+      <p class="text-gray-600">Uji kemampuanmu setiap selesai belajar.</p>
+    </div>
+
+    <div class="bg-white w-72 p-6 rounded-xl shadow-xl text-center hover:-translate-y-2 transition">
+      <h3 class="text-xl font-semibold mb-2">Leaderboard</h3>
+      <p class="text-gray-600">Bersaing secara sehat dengan teman lainnya.</p>
+    </div>
+
+  </section>
+
+  <!-- STATISTIK -->
+  <section class="mt-20 px-6 text-center">
+    <h2 class="text-3xl font-bold mb-6">Statistik Pengguna</h2>
+
+    <div class="flex flex-wrap justify-center gap-6">
+
+      <div class="bg-white w-56 p-6 rounded-xl shadow-md">
+        <h3 class="text-3xl font-bold text-indigo-600">320+</h3>
+        <p class="text-gray-700">Pengguna aktif</p>
+      </div>
+
+      <div class="bg-white w-56 p-6 rounded-xl shadow-md">
+        <h3 class="text-3xl font-bold text-indigo-600">58</h3>
+        <p class="text-gray-700">Materi tersedia</p>
+      </div>
+
+      <div class="bg-white w-56 p-6 rounded-xl shadow-md">
+        <h3 class="text-3xl font-bold text-indigo-600">1.200+</h3>
+        <p class="text-gray-700">Kuis dikerjakan</p>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
